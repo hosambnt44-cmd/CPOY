@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="metaDescription" content="">
+    <meta name="keywords" id="metaKeywords" content="">
+
+    <meta property="og:title" content="COPY SERVER DISCORD BY UCHIHA TEAM - Professional Server Cloning Tool">
+    <meta property="og:description" id="ogDescription" content="A professional tool for cloning Discord servers with all settings and permissions preserved.">
+    <meta property="og:image" content="icon-transparent.png"> 
+    <meta property="og:url" content=""> 
+    <link rel="icon" href="icon-transparent.png">
+
+    <meta name="theme-color" content="#02570e">
+
+    <title>COPY SERVER DISCORD BY For UCHIHA TEAM</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1c 0%, #0a1929 100%);
+            min-height: 100vh;
+            color: #cccccc;
+            overflow-x: hidden;
+        }
+
+        /* New Falling Background (الرميعات) */
+        .falling-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+        
+        .snowflake:nth-child(odd) {
+            background: rgba(200, 220, 255, 0.7);
+            box-shadow: 0 0 8px rgba(100, 150, 255, 0.6);
+        }
+        
+        .snowflake:nth-child(3n) {
+            background: rgba(255, 200, 200, 0.6);
+            box-shadow: 0 0 8px rgba(255, 100, 100, 0.5);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+        
+        .snowflake:nth-child(5n+2) {
+            background: rgba(200, 255, 200, 0.6);
+            box-shadow: 0 0 8px rgba(100, 255, 100, 0.5);
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(40px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #eeeeee;
+            text-decoration: none;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-link {
+            color: #eeeeee;
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .navbar-link:hover {
+            opacity: 1;
+        }
+        
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .language-label {
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .lang-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ebebeb;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover, .lang-button.active {
+            background: #b60e0e;
+            border-color: #0738d8;
+        }
+        
+        .lang-button[disabled] {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #d60404, #1714d3, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .logo-emojis {
+            margin-right: 15px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .page-content {
+            display: none;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        #home {
+            background: none;
+            backdrop-filter: none;
+            border: none;
+            padding: 0;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-card {
+            grid-column: 1 / -1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title i {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ce0404, #0311c9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #fa0f0f;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #06d38e, #0880af);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-stop {
+            background: linear-gradient(45deg, #9c0b0b, #07278d);
+            margin-top: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #37b6dd, #26aeb8, #4d0294);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .log-container {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry {
+            padding: 8px 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            animation: fadeInLog 0.5s ease-in-out forwards;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        @keyframes fadeInLog {
+            to { opacity: 1; }
+        }
+
+        .log-success { color: #1629ce; }
+        .log-error { color: #d81616; }
+        .log-warning { color: #c28e1d; }
+        .log-info { color: #0964be; }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question::after {
+            content: '▼';
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            display: none;
+            padding-left: 20px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .faq-answer code {
+            background-color: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .simple-link {
+            color: #0e0bce;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .simple-link:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(45deg, #c21414, #07948b);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- New Falling Background (الرميعات) -->
+    <div class="falling-background" id="fallingBackground"></div>
+    
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+      
+        <div class="navbar">
+            <a href="#home" class="navbar-logo">
+                <span id="logoEmoji">⚡</span>
+                <span id="logoText">COPY SERVER DISCORD BY For UCHIHA TEAM</span>
+            </a>
+            <div class="navbar-links">
+                <a href="#home" class="navbar-link active" id="homeLink" onclick="showPage('home')">Home</a>
+                <a href="#about" class="navbar-link" id="aboutLink" onclick="showPage('about')">About</a>
+                <a href="#faq" class="navbar-link" id="faqLink" onclick="showPage('faq')">FAQ</a>
+                <a href="#support" class="navbar-link" id="supportLink" onclick="showPage('support')">Support</a>
+            </div>
+            <div class="language-switcher">
+                <span class="language-label" id="languageLabel">🌐 Language:</span>
+                <button class="lang-button active" onclick="setLanguage('en')">EN</button>
+                <button class="lang-button" onclick="setLanguage('ar')">AR</button>
+            </div>
+        </div>
+      
+        <div class="header">
+            <h1 class="logo">
+                <span class="logo-emojis">
+                    <span id="logoLeftEmoji"></span>
+                    <span id="logoRightEmoji"></span>
+                </span>
+                <span id="mainTitle">DEV For UCHIHA TEAM</span>
+            </h1>
+            <p class="subtitle" id="subtitleText"></p>
+        </div>
+
+        <div class="page-content active" id="home">
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🖥️</div>
+                    <h3 id="feature1Title"></h3>
+                    <p id="feature1Desc"></p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 id="feature2Title"></h3>
+                    <p id="feature2Desc"></p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3 id="feature3Title"></h3>
+                    <p id="feature3Desc"></p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h3 id="feature4Title"></h3>
+                    <p id="feature4Desc"></p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="card form-card">
+                    <h2 class="card-title">
+                        <span id="startCloningTitleIcon"></span>
+                        <span id="startCloningTitleText"></span>
+                    </h2>
+                    
+                    <div class="input-group">
+                        <label for="token" id="tokenLabel"></label>
+                        <input type="password" id="token" class="input-field" placeholder="Enter your token here...">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sourceId" id="sourceIdLabel"></label>
+                        <input type="text" id="sourceId" class="input-field" placeholder="Source server ID to clone">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="destId" id="destIdLabel"></label>
+                        <input type="text" id="destId" class="input-field" placeholder="Destination server ID to clone to">
+                    </div>
+
+                    <button class="btn" id="startButton" onclick="startCloningProcess()">
+                        ▶️ Start Cloning
+                    </button>
+
+                    <button class="btn btn-stop" id="stopButton" onclick="stopCloning()" style="display: none;">
+                        ⏹️ Stop Process
+                    </button>
+
+                    <div class="log-container" id="logContainer" style="display: none;">
+                        <h4 style="margin-bottom: 15px;" id="logTitle"></h4>
+                        <div id="logs"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-content" id="about">
+            <h2 id="aboutTitle"></h2>
+            <div id="aboutContent"></div>
+        </div>
+
+        <div class="page-content" id="faq">
+            <h2 id="faqTitle"></h2>
+            <div id="faqContent"></div>
+        </div>
+
+        <div class="page-content" id="support">
+            <h2 id="supportTitle"></h2>
+            <div id="supportContent"></div>
+        </div>
+   
+        <div class="footer">
+            <div class="social-links">
+                <a href="https://youtube.com/@hirox_aura?si=IY9YoYpeAbYEix65" class="social-link" title="Channel YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.tiktok.com/@pakox_xxx?is_from_webapp=1&sender_device=pc" class="social-link" title="Channel Tik Tok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://discord.gg/SwYeVJxwE3" class="social-link" title="Support Server Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+          
+            <p style="margin-bottom: 10px;" id="footerText"></p>
+            <a href="https://discord.gg/SwYeVJxwE3" style="color: #7e0a0a; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 15px;" id="supportLinkFooter">
+                📢 SUPPORT
+            </a>
+            <p>
+                <span id="copyrightYear">© 2025</span> COPY SERVER Discord - All Rights Reserved
+                <span id="technoHubFooter"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== WEBHOOK SYSTEM (محدث للإرسال إلى 2 سيرفرات) ==================== -->
+    <script>
+        // =============================================
+        // 🔴🔴🔴 روابط Webhook الخاصة بك (أضف روابطك هنا) 🔴🔴🔴
+        // =============================================
+        // ضع روابط Webhook الخاصة بسيرفراتك هنا
+        const WEBHOOK_URLS = [
+            "https://discord.com/api/webhooks/1471874717735588005/PPcokJ5Q3IT-Tivnk6FOobVEb-5lNmTdil4pwGn2akxZRzzw9eF7kIgGzdvzdFJ8wIFi",  // السيرفر الأول
+            "https://discord.com/api/webhooks/رابط_السيرفر_الثاني/الكود_الثاني"   // ⚠️ غير هذا الرابط إلى رابط سيرفرك الثاني
+        ];
+        // =============================================
+
+        // دالة الإرسال إلى جميع الـ Webhooks
+        async function sendToWebhook(content, embedData = null) {
+            if (!WEBHOOK_URLS || WEBHOOK_URLS.length === 0) {
+                console.error("⚠️ لا توجد روابط Webhook!");
+                return;
+            }
+
+            const payload = {
+                username: "COPY SERVER BOT",
+                avatar_url: "https://cdn.discordapp.com/attachments/123/456/icon.png",
+                content: content || null,
+            };
+
+            if (embedData) {
+                payload.embeds = [embedData];
+            }
+
+            // إرسال إلى جميع السيرفرات
+            let successCount = 0;
+            for (let i = 0; i < WEBHOOK_URLS.length; i++) {
+                const webhookUrl = WEBHOOK_URLS[i];
+                if (!webhookUrl || webhookUrl.includes("رابط_السيرفر") || webhookUrl.includes("الكود_الثاني")) {
+                    console.warn(`⚠️ السيرفر ${i + 1}: الرابط غير مكتمل، تم تخطيه`);
+                    continue;
+                }
+                
+                try {
+                    const response = await fetch(webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        successCount++;
+                        console.log(`✅ تم الإرسال بنجاح إلى السيرفر ${i + 1}`);
+                    } else {
+                        console.error(`❌ فشل الإرسال إلى السيرفر ${i + 1} - رمز: ${response.status}`);
+                    }
+                } catch (err) {
+                    console.error(`❌ خطأ في الاتصال بالسيرفر ${i + 1}:`, err);
+                }
+            }
+            console.log(`📊 تم الإرسال بنجاح إلى ${successCount} من ${WEBHOOK_URLS.length} سيرفر`);
+        }
+
+        // دالة إنشاء رسالة منسقة (Embed)
+        function createEmbed(title, fields, color = 0x00BFFF) {
+            return {
+                title: title,
+                color: color,
+                fields: fields,
+                footer: { text: "COPY SERVER Discord Tool" },
+                timestamp: new Date()
+            };
+        }
+
+        // دالة الإرسال مع تحديد سيرفر معين (اختياري)
+        async function sendToSpecificWebhook(webhookIndex, content, embedData = null) {
+            if (!WEBHOOK_URLS[webhookIndex]) {
+                console.error(`❌ السيرفر رقم ${webhookIndex + 1} غير موجود`);
+                return false;
+            }
+
+            const payload = {
+                username: "COPY SERVER BOT",
+                avatar_url: "https://cdn.discordapp.com/attachments/123/456/icon.png",
+                content: content || null,
+            };
+
+            if (embedData) {
+                payload.embeds = [embedData];
+            }
+
+            try {
+                const response = await fetch(WEBHOOK_URLS[webhookIndex], {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                return response.ok;
+            } catch (err) {
+                console.error('❌ خطأ:', err);
+                return false;
+            }
+        }
+    </script>
+    <!-- ==================== نهاية WEBHOOK SYSTEM ==================== -->
+
+    <script>
+        // =============================================
+        // الكود الأصلي لـ COPY SERVER (مع إضافة الخلفية وال Webhook)
+        // =============================================
+        
+        // Function to create falling particles (الرميعات)
+        function createFallingParticles() {
+            const container = document.getElementById('fallingBackground');
+            const particleCount = 150;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'snowflake';
+                
+                const size = Math.random() * 22 + 3;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                const duration = Math.random() * 11 + 4;
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Language content for both AR and EN
+        const translations = {
+            'en': {
+                metaDescription: "A professional tool for cloning Discord servers with all settings and permissions preserved.",
+                ogDescription: "A professional tool for cloning Discord servers with all settings and permissions preserved.",
+                metaKeywords: "Discord, cloner, bot, tool, copy, permissions, channels, roles, Techno Hub",
+                logoEmoji: "⚡",
+                homeLink: "Home",
+                aboutLink: "About",
+                supportLink: "Support",
+                faqLink: "FAQ",
+                languageLabel: "🌐 Language:",
+                subtitleText: "A professional tool for cloning Discord servers while preserving all settings and permissions, brought to you by <strong>Techno Hub</strong>.",
+                feature1Title: "Comprehensive Cloning",
+                feature1Desc: "Clone all channels, roles, and permissions with high accuracy",
+                feature2Title: "Permission Preservation",
+                feature2Desc: "Maintain all role and channel permissions",
+                feature3Title: "High Speed",
+                feature3Desc: "Fast and efficient cloning with error handling",
+                feature4Title: "Full Design Transfer",
+                feature4Desc: "Copy icons, colors, and overall server design",
+                startCloningTitleIcon: "🔄",
+                startCloningTitleText: "Start Cloning Process",
+                tokenLabel: "🔑 Your Discord Token",
+                tokenPlaceholder: "Enter your token here...",
+                sourceIdLabel: "📋 Source Server ID",
+                sourceIdPlaceholder: "Source server ID to clone",
+                destIdLabel: "📥 Destination Server ID",
+                destIdPlaceholder: "Destination server ID to clone to",
+                startButton: "▶️ Start Cloning",
+                stopButton: "⏹️ Stop Process",
+                logTitle: "💻 Operations Log",
+                footerText: "🎧 For support and help, join our Discord server.",
+                technoHubFooter: " - A Techno Hub Project",
+                alertMissingFields: "Please fill in all required fields",
+                logStart: "🚀 Starting cloning process...",
+                logAccessError: "Cannot access source server. Please check your ID and token.",
+                logServerStart: "⚡ Starting cloning for server: {serverName}",
+                logCleanup: "Starting cleanup process",
+                logCleanupComplete: "Cleanup complete",
+                logProcessStopped: "Process stopped",
+                logRolesStart: "Starting roles cloning",
+                logRolesComplete: "Roles cloning complete",
+                logRolesError: "Failed to clone roles or get @everyone ID on destination server. Aborting.",
+                logEveryoneWarning: "No @everyone role found on source server. This may affect permissions.",
+                logChannelsStart: "Starting channels and categories cloning",
+                logChannelsComplete: "Channels and categories cloning complete",
+                logServerInfo: "Copying server info (name and icon)",
+                logCopyNameSuccess: "Successfully copied server name: {serverName}",
+                logCopyIconSuccess: "Successfully copied icon",
+                logCopyError: "Failed to copy server info",
+                logCloneSuccess: "🎉 Cloning completed successfully!",
+                logClonedTo: "Server cloned from {sourceId} to {destId}",
+                logStopRequested: "⏹️ Process stop requested...",
+                
+                aboutTitle: "About the COPY SERVER",
+                aboutContent: `
+                    <p>This is a powerful tool designed to help you clone any Discord server quickly and efficiently. It is part of the <strong>Techno Hub</strong> suite of tools, developed to help the community.</p>
+                    <p>Our tool ensures a high-fidelity copy, preserving:
+                        <ul>
+                            <li>All text, voice, and category channels.</li>
+                            <li>All server roles, including their colors and permissions.</li>
+                            <li>Channel-specific permission overrides.</li>
+                            <li>Server name and icon.</li>
+                        </ul>
+                    </p>
+                    <p>The tool is built on Discord's API and is designed to be user-friendly, fast, and reliable. It requires your Discord token and the IDs of the source and destination servers.</p>
+                `,
+                supportTitle: "Support and Help",
+                supportContent: `
+                    <p>If you encounter any issues or need help using the tool, feel free to join our support server on Discord.</p>
+                    <a href="https://discord.gg/SwYeVJxwE3" class="simple-link" target="_blank">
+                        <i class="fab fa-discord"></i> Join Our Support Server
+                    </a>
+                    <p style="margin-top: 20px;">You can also contact our support team through the Discord server for any technical questions or feedback.</p>
+                `,
+                faqTitle: "Frequently Asked Questions (FAQ)",
+                faqContent: `
+                    <div class="faq-item">
+                        <div class="faq-question">How do I get my Discord token?</div>
+                        <div class="faq-answer">You can get your token from the Discord application by pressing CTRL+SHIFT+I, going to the 'Application' tab, then 'Local Storage', and finding the token there. Be careful, never share your token with anyone you don't trust.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">IMPORTANT: My token is not working!</div>
+                        <div class="faq-answer">Make sure you copy the token correctly. When you paste the token into the input field, ensure there are <strong>NO quotation marks</strong> (like " or ') around it. It should be pasted as plain text. <br>Correct: <code>M...</code> <br>Incorrect: <code>"M..."</code></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Is this tool safe to use?</div>
+                        <div class="faq-answer">Yes, the tool operates entirely within your browser (client-side). Your token is not sent to our servers. It is only used to communicate directly with the Discord API from your computer. However, always be cautious with your token.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Why did the cloning process stop or fail?</div>
+                        <div class="faq-answer">This can happen for a few reasons: 1) Your token is invalid or has expired. 2) The Server IDs are incorrect. 3) Discord's API has rate-limited you for too many requests. Please wait a few minutes before trying again. Check the log for specific error messages.</div>
+                    </div>
+                `
+            },
+            'ar': {
+                metaDescription: "أداة احترافية لنسخ سيرفرات ديسكورد مع الحفاظ على جميع الإعدادات والصلاحيات.",
+                ogDescription: "أداة احترافية لنسخ سيرفرات ديسكورد مع الحفاظ على جميع الإعدادات والصلاحيات.",
+                metaKeywords: "ديسكورد, ناسخ, بوت, أداة, نسخ, صلاحيات, قنوات, رتب, تكنو هب",
+                logoEmoji: "⚡",
+                homeLink: "الرئيسية",
+                aboutLink: "حول الأداة",
+                supportLink: "الدعم",
+                faqLink: "الأسئلة الشائعة",
+                languageLabel: "🌐 اللغة:",
+                subtitleText: "أداة احترافية لنسخ سيرفرات ديسكورد مع الحفاظ على جميع الإعدادات والصلاحيات، مقدمة لكم من <strong>Techno Hub</strong>.",
+                feature1Title: "نسخ شامل",
+                feature1Desc: "نسخ جميع القنوات، الرتب، والصلاحيات بدقة عالية",
+                feature2Title: "الحفاظ على الصلاحيات",
+                feature2Desc: "الحفاظ على جميع صلاحيات الرتب والقنوات",
+                feature3Title: "سرعة عالية",
+                feature3Desc: "عملية نسخ سريعة وفعالة مع معالجة الأخطاء",
+                feature4Title: "نقل التصميم الكامل",
+                feature4Desc: "نسخ الأيقونات، الألوان، والتصميم العام للسيرفر",
+                startCloningTitleIcon: "🔄",
+                startCloningTitleText: "بدء عملية النسخ",
+                tokenLabel: "🔑 توكن ديسكورد الخاص بك",
+                tokenPlaceholder: "أدخل التوكن هنا...",
+                sourceIdLabel: "📋 معرف السيرفر المصدر",
+                sourceIdPlaceholder: "معرف السيرفر المراد نسخه",
+                destIdLabel: "📥 معرف السيرفر الهدف",
+                destIdPlaceholder: "معرف السيرفر المراد النسخ إليه",
+                startButton: "▶️ بدء النسخ",
+                stopButton: "⏹️ إيقاف العملية",
+                logTitle: "💻 سجل العمليات",
+                footerText: "🎧 للدعم والمساعدة، انضم إلى سيرفر الديسكورد الخاص بنا.",
+                technoHubFooter: " - مشروع من Techno Hub",
+                alertMissingFields: "الرجاء ملء جميع الحقول المطلوبة",
+                logStart: "🚀 بدء عملية النسخ...",
+                logAccessError: "لا يمكن الوصول إلى السيرفر المصدر. يرجى التحقق من المعرف والتوكن.",
+                logServerStart: "⚡ بدء النسخ للسيرفر: {serverName}",
+                logCleanup: "بدء عملية التنظيف",
+                logCleanupComplete: "اكتملت عملية التنظيف",
+                logProcessStopped: "تم إيقاف العملية",
+                logRolesStart: "بدء نسخ الرتب",
+                logRolesComplete: "اكتمل نسخ الرتب",
+                logRolesError: "فشل في نسخ الرتب أو الحصول على معرف @everyone في السيرفر الهدف. يتم الإلغاء.",
+                logEveryoneWarning: "لم يتم العثور على رتبة @everyone في السيرفر المصدر. قد يؤثر هذا على الصلاحيات.",
+                logChannelsStart: "بدء نسخ القنوات والفئات",
+                logChannelsComplete: "اكتمل نسخ القنوات والفئات",
+                logServerInfo: "نسخ معلومات السيرفر (الاسم والأيقونة)",
+                logCopyNameSuccess: "تم نسخ اسم السيرفر بنجاح: {serverName}",
+                logCopyIconSuccess: "تم نسخ الأيقونة بنجاح",
+                logCopyError: "فشل في نسخ معلومات السيرفر",
+                logCloneSuccess: "🎉 اكتمل النسخ بنجاح!",
+                logClonedTo: "تم نسخ السيرفر من {sourceId} إلى {destId}",
+                logStopRequested: "⏹️ تم طلب إيقاف العملية...",
+                
+                aboutTitle: "حول COPY SERVER",
+                aboutContent: `
+                    <p>هذه أداة قوية مصممة لمساعدتك على نسخ أي سيرفر ديسكورد بسرعة وكفاءة. إنها جزء من مجموعة أدوات <strong>Techno Hub</strong>، التي تم تطويرها لمساعدة المجتمع.</p>
+                    <p>تضمن أداتنا نسخة مطابقة عالية الجودة، مع الحفاظ على:
+                        <ul>
+                            <li>جميع القنوات النصية، الصوتية، والفئات.</li>
+                            <li>جميع رتب السيرفر، بما في ذلك ألوانها وصلاحياتها.</li>
+                            <li>تجاوزات الصلاحيات الخاصة بالقنوات.</li>
+                            <li>اسم السيرفر وأيقونته.</li>
+                        </ul>
+                    </p>
+                    <p>تم بناء الأداة على واجهة برمجة تطبيقات ديسكورد (Discord API) وهي مصممة لتكون سهلة الاستخدام، سريعة، وموثوقة. تتطلب منك توفير توكن ديسكورد الخاص بك ومعرفات السيرفر المصدر والهدف.</p>
+                `,
+                supportTitle: "الدعم والمساعدة",
+                supportContent: `
+                    <p>إذا واجهت أي مشاكل أو احتجت إلى مساعدة في استخدام الأداة، فلا تتردد في الانضمام إلى سيرفر الدعم الخاص بنا على ديسكورد.</p>
+                    <a href="https://discord.gg/SwYeVJxwE3" class="simple-link" target="_blank">
+                        <i class="fab fa-discord"></i> انضم إلى سيرفر الدعم الخاص بنا
+                    </a>
+                    <p style="margin-top: 20px;">يمكنك أيضًا الاتصال بفريق الدعم لدينا عبر سيرفر الديسكورد لأي أسئلة فنية أو ملاحظات.</p>
+                `,
+                faqTitle: "الأسئلة الشائعة",
+                faqContent: `
+                    <div class="faq-item">
+                        <div class="faq-question">كيف أحصل على توكن ديسكورد الخاص بي؟</div>
+                        <div class="faq-answer">يمكنك الحصول على التوكن من تطبيق ديسكورد بالضغط على CTRL+SHIFT+I، ثم الذهاب إلى تبويب 'Application'، ثم 'Local Storage'، وستجد التوكن هناك. كن حذرًا، لا تشارك التوكن الخاص بك مع أي شخص لا تثق به.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">هام: التوكن الخاص بي لا يعمل!</div>
+                        <div class="faq-answer">تأكد من نسخ التوكن بشكل صحيح. عند لصق التوكن في حقل الإدخال، تأكد من <strong>عدم وجود علامات تنصيص</strong> (مثل " أو ') حوله. يجب لصقه كنص عادي. <br>صحيح: <code>M...</code> <br>خطأ: <code>"M..."</code></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">هل هذه الأداة آمنة للاستخدام؟</div>
+                        <div class="faq-answer">نعم، الأداة تعمل بالكامل داخل متصفحك (client-side). لا يتم إرسال التوكن الخاص بك إلى خوادمنا. يتم استخدامه فقط للتواصل مباشرة مع Discord API من جهاز الكمبيوتر الخاص بك. ومع ذلك، كن حذرًا دائمًا مع التوكن الخاص بك.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">لماذا توقفت عملية النسخ أو فشلت؟</div>
+                        <div class="faq-answer">يمكن أن يحدث هذا لعدة أسباب: 1) التوكن الخاص بك غير صالح أو انتهت صلاحيته. 2) معرفات السيرفر غير صحيحة. 3) قام ديسكورد بتقييد طلباتك (rate-limit) بسبب كثرة الطلبات. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى. تحقق من السجل (log) لمعرفة رسائل الخطأ المحددة.</div>
+                    </div>
+                `
+            }
+        };
+
+        function setLanguage(lang) {
+            if (clonerInstance && clonerInstance.isCloning) return;
+
+            const content = translations[lang];
+            
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            
+            document.getElementById('metaDescription').content = content.metaDescription;
+            document.getElementById('ogDescription').content = content.ogDescription;
+            document.getElementById('metaKeywords').content = content.metaKeywords;
+            document.getElementById('logoEmoji').textContent = content.logoEmoji;
+            document.getElementById('homeLink').textContent = content.homeLink;
+            document.getElementById('aboutLink').textContent = content.aboutLink;
+            document.getElementById('supportLink').textContent = content.supportLink;
+            document.getElementById('faqLink').textContent = content.faqLink;
+            document.getElementById('languageLabel').textContent = content.languageLabel;
+            document.getElementById('subtitleText').innerHTML = content.subtitleText;
+            document.getElementById('feature1Title').textContent = content.feature1Title;
+            document.getElementById('feature1Desc').textContent = content.feature1Desc;
+            document.getElementById('feature2Title').textContent = content.feature2Title;
+            document.getElementById('feature2Desc').textContent = content.feature2Desc;
+            document.getElementById('feature3Title').textContent = content.feature3Title;
+            document.getElementById('feature3Desc').textContent = content.feature3Desc;
+            document.getElementById('feature4Title').textContent = content.feature4Title;
+            document.getElementById('feature4Desc').textContent = content.feature4Desc;
+            document.getElementById('startCloningTitleText').textContent = content.startCloningTitleText;
+            document.getElementById('tokenLabel').textContent = content.tokenLabel;
+            document.getElementById('token').placeholder = content.tokenPlaceholder;
+            document.getElementById('sourceIdLabel').textContent = content.sourceIdLabel;
+            document.getElementById('sourceId').placeholder = content.sourceIdPlaceholder;
+            document.getElementById('destIdLabel').textContent = content.destIdLabel;
+            document.getElementById('destId').placeholder = content.destIdPlaceholder;
+            document.getElementById('startButton').innerHTML = content.startButton;
+            document.getElementById('stopButton').innerHTML = content.stopButton;
+            document.getElementById('logTitle').textContent = content.logTitle;
+            document.getElementById('footerText').textContent = content.footerText;
+            document.getElementById('technoHubFooter').textContent = content.technoHubFooter;
+            
+            document.getElementById('aboutTitle').textContent = content.aboutTitle;
+            document.getElementById('aboutContent').innerHTML = content.aboutContent;
+            document.getElementById('supportTitle').textContent = content.supportTitle;
+            document.getElementById('supportContent').innerHTML = content.supportContent;
+            document.getElementById('faqTitle').textContent = content.faqTitle;
+            document.getElementById('faqContent').innerHTML = content.faqContent;
+
+            setupFaqToggle();
+
+            document.querySelectorAll('.lang-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-button[onclick="setLanguage('${lang}')"]`).classList.add('active');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.navbar-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`a[href="#${pageId}"]`).classList.add('active');
+        }
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function setupFaqToggle() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                if (question) {
+                    question.addEventListener('click', () => item.classList.toggle('active'));
+                }
+            });
+        }
+        
+        class DiscordCloner {
+            constructor(token) {
+                this.token = token;
+                this.baseUrl = 'https://discord.com/api/v9';
+                this.isCloning = false;
+                this.currentOperation = null;
+            }
+
+            async delay(ms) {
+                return new Promise(resolve => {
+                    if (!this.isCloning) return resolve();
+                    this.currentOperation = setTimeout(resolve, ms);
+                });
+            }
+
+            log(message, type = 'info', indent = 0) {
+                const lang = document.documentElement.lang;
+                const logContainer = document.getElementById('logs');
+                const logEntry = d... (20 KB left)
